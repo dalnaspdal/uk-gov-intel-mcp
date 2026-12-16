@@ -21,23 +21,5 @@
         }
       ]
     }
-  ],
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "uk-gov-intel-mcp",
-      "version": "1.0.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "RAPIDAPI_KEY",
-          "description": "RapidAPI key subscribed to the UK Gov Intel APIs",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
-    }
   ]
 }

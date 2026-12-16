@@ -38,14 +38,19 @@ Endpoint: **`https://uk-gov-intel-mcp.dalnaspidal.workers.dev/mcp`**
 }
 ```
 
-## 3. Connect via Local Stdio (`npx`)
+## 3. Connect via Local Stdio (From Source)
+
+```bash
+git clone https://github.com/dalnaspdal/uk-gov-intel-mcp.git
+cd uk-gov-intel-mcp && npm ci && npm run build:cli
+```
 
 ```json
 {
   "mcpServers": {
     "uk-gov-intel": {
-      "command": "npx",
-      "args": ["-y", "uk-gov-intel-mcp"],
+      "command": "node",
+      "args": ["/path/to/uk-gov-intel-mcp/bin/uk-gov-intel-mcp.mjs"],
       "env": {
         "RAPIDAPI_KEY": "YOUR_RAPIDAPI_KEY"
       }
