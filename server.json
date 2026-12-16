@@ -1,9 +1,10 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.dalnaspdal/uk-gov-intel-mcp",
   "title": "UK Gov Intel MCP",
-  "description": "MCP server for UK property planning constraints, flood zones, Companies House iXBRL financials & risk scores, and deduplicated UK public procurement tenders.",
+  "description": "UK property planning constraints, Companies House iXBRL financials/risk, and public tenders.",
   "version": "1.0.0",
+  "websiteUrl": "https://uk-gov-intel-mcp.dalnaspidal.workers.dev",
   "repository": {
     "url": "https://github.com/dalnaspdal/uk-gov-intel-mcp",
     "source": "github"
