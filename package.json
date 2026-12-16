@@ -17,7 +17,7 @@
     "node": ">=18"
   },
   "bin": {
-    "uk-gov-intel-mcp": "./bin/uk-gov-intel-mcp.mjs"
+    "uk-gov-intel-mcp": "bin/uk-gov-intel-mcp.mjs"
   },
   "files": [
     "bin/",
