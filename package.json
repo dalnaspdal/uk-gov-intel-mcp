@@ -1,0 +1,42 @@
+{
+  "name": "uk-gov-intel-mcp",
+  "version": "1.0.0",
+  "description": "MCP server unifying UK Property Planning Constraints, Companies House iXBRL Financials & Risk, and UK Public Tenders APIs.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "uk-gov-intel-mcp": "./bin/uk-gov-intel-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "dist-cli/",
+    "README.md",
+    "smithery.yaml",
+    "server.json"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "uk",
+    "companies-house",
+    "ixbrl",
+    "planning",
+    "flood-risk",
+    "contracts-finder",
+    "find-a-tender",
+    "rapidapi"
+  ],
+  "scripts": {
+    "dev": "wrangler dev --local --port 8790",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "test": "vitest run",
+    "dry-run": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5",
+    "wrangler": "^4.0.0"
+  }
+}

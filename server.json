@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.dalnaspidal/uk-gov-intel-mcp",
+  "title": "UK Gov Intel MCP",
+  "description": "MCP server for UK property planning constraints, flood zones, Companies House iXBRL financials & risk scores, and deduplicated UK public procurement tenders.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://uk-gov-intel-mcp.dalnaspidal.workers.dev/mcp",
+      "headers": [
+        {
+          "name": "X-RapidAPI-Key",
+          "description": "Your RapidAPI key (free Basic tiers available on RapidAPI Hub)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "uk-gov-intel-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RAPIDAPI_KEY",
+          "description": "RapidAPI key subscribed to the UK Gov Intel APIs",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

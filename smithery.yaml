@@ -1,0 +1,21 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - rapidapiKey
+    properties:
+      rapidapiKey:
+        type: string
+        title: RapidAPI Key
+        description: Your RapidAPI key subscribed (free Basic tiers available) to UK PlotCheck, UK Company Financials & Risk, and UK Public Tenders Unified APIs.
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "uk-gov-intel-mcp"],
+      env: {
+        RAPIDAPI_KEY: config.rapidapiKey
+      }
+    })
+  exampleConfig:
+    rapidapiKey: "your-rapidapi-key"
