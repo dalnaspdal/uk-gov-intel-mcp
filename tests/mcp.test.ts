@@ -162,4 +162,27 @@ describe("uk-gov-intel-mcp", () => {
     expect(seenCalls[1].url).toContain("q=cloud");
     expect(seenCalls[2].host).toBe("uk-company-financials-risk-api.p.rapidapi.com");
   });
+
+  it("handles MCP optional resources/list, prompts/list, and GET /mcp 405 cleanly", async () => {
+    const resList = await handleRequest(
+      mcpPost({ jsonrpc: "2.0", id: 20, method: "resources/list", params: {} }),
+      testEnv,
+    );
+    expect(resList.status).toBe(200);
+    expect(((await resList.json()) as JsonRpcResponse).result).toEqual({ resources: [] });
+
+    const prmList = await handleRequest(
+      mcpPost({ jsonrpc: "2.0", id: 21, method: "prompts/list", params: {} }),
+      testEnv,
+    );
+    expect(prmList.status).toBe(200);
+    expect(((await prmList.json()) as JsonRpcResponse).result).toEqual({ prompts: [] });
+
+    const getMcp = await handleRequest(
+      new Request("https://mcp.example.com/mcp", { method: "GET" }),
+      testEnv,
+    );
+    expect(getMcp.status).toBe(405);
+    expect(getMcp.headers.get("Allow")).toContain("POST");
+  });
 });

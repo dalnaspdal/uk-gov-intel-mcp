@@ -69,6 +69,14 @@ export async function handleMcpJsonRpc(
       result = { tools: MCP_TOOLS };
       break;
     }
+    case "resources/list": {
+      result = { resources: [] };
+      break;
+    }
+    case "prompts/list": {
+      result = { prompts: [] };
+      break;
+    }
     case "tools/call": {
       const params = msg.params ?? {};
       const toolName = typeof params.name === "string" ? params.name : "";

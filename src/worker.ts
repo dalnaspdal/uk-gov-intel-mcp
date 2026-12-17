@@ -198,6 +198,13 @@ export async function handleRequest(
       return Response.json(response, { status: 200, headers: CORS_HEADERS });
     }
 
+    if (request.method === "GET" && path === "/mcp") {
+      return Response.json(
+        { error: "Method not allowed. Use POST /mcp for JSON-RPC 2.0." },
+        { status: 405, headers: { Allow: "POST, OPTIONS", ...CORS_HEADERS } },
+      );
+    }
+
     return Response.json({ error: "Not found" }, { status: 404, headers: CORS_HEADERS });
   } catch (err) {
     console.error(
