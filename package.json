@@ -1,5 +1,6 @@
 {
   "name": "uk-gov-intel-mcp",
+  "mcpName": "io.github.dalnaspdal/uk-gov-intel-mcp",
   "version": "1.0.0",
   "description": "MCP server unifying UK Property Planning Constraints, Companies House iXBRL Financials & Risk, and UK Public Tenders APIs.",
   "type": "module",

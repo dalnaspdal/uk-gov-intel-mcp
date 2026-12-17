@@ -1,6 +1,6 @@
 # UK Gov Intel MCP (`uk-gov-intel-mcp`)
 
-Model Context Protocol (MCP) server exposing **7 UK public-data intelligence tools** for AI agents (Claude, Cursor, Antigravity, n8n, Smithery, Glama):
+Model Context Protocol (MCP) server exposing **7 UK public-data intelligence tools** for AI agents (Claude, Cursor, Antigravity, n8n, Glama):
 
 1. `uk_plotcheck_constraints` — UK planning constraints, Flood Zones 1/2/3, HMO Article 4, Listed Buildings, Green Belt & England IMD.
 2. `uk_plotcheck_area_risk` — Composite property planning + Police.uk street crime + live Environment Agency flood warnings.
@@ -38,23 +38,26 @@ Endpoint: **`https://uk-gov-intel-mcp.dalnaspidal.workers.dev/mcp`**
 }
 ```
 
-## 3. Connect via Local Stdio (From Source)
-
-```bash
-git clone https://github.com/dalnaspdal/uk-gov-intel-mcp.git
-cd uk-gov-intel-mcp && npm ci && npm run build:cli
-```
+## 3. Connect via Local Stdio (`npx`)
 
 ```json
 {
   "mcpServers": {
     "uk-gov-intel": {
-      "command": "node",
-      "args": ["/path/to/uk-gov-intel-mcp/bin/uk-gov-intel-mcp.mjs"],
+      "command": "npx",
+      "args": ["-y", "uk-gov-intel-mcp"],
       "env": {
         "RAPIDAPI_KEY": "YOUR_RAPIDAPI_KEY"
       }
     }
   }
 }
+```
+
+Or from source:
+
+```bash
+git clone https://github.com/dalnaspdal/uk-gov-intel-mcp.git
+cd uk-gov-intel-mcp && npm ci && npm run build:cli
+# run: node /path/to/uk-gov-intel-mcp/bin/uk-gov-intel-mcp.mjs
 ```

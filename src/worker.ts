@@ -65,6 +65,19 @@ function buildLandingHtml(origin: string): string {
     }
   }
 }</pre>
+
+<h2>3. Or Run Locally via npx (stdio)</h2>
+<pre>{
+  "mcpServers": {
+    "uk-gov-intel": {
+      "command": "npx",
+      "args": ["-y", "uk-gov-intel-mcp"],
+      "env": {
+        "RAPIDAPI_KEY": "YOUR_RAPIDAPI_KEY"
+      }
+    }
+  }
+}</pre>
 </body>
 </html>`;
 }
